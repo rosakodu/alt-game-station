@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Обёртка над /usr/bin/apt-get: блокирует сон и выключение при dist-upgrade / upgrade.
+
+REAL_APT="/usr/bin/apt-get"
+
+need_inhibit=0
+is_dry_run=0
+
+for arg in "$@"; do
+	case "$arg" in
+		dist-upgrade|upgrade)
+			need_inhibit=1
+			;;
+		-s|--simulate|--just-print|--dry-run|--recon|-h|--help|--version)
+			is_dry_run=1
+			;;
+	esac
+done
+
+if [ "$need_inhibit" -eq 1 ] && [ "$is_dry_run" -eq 0 ] \
+   && [ -d /run/systemd/system ] \
+   && command -v systemd-inhibit >/dev/null 2>&1; then
+	exec systemd-inhibit \
+		--what=idle:sleep:shutdown \
+		--who="apt-get" \
+		--why="Обновление системы ALT Game Station" \
+		--mode=block \
+		"$REAL_APT" "$@"
+fi
+
+exec "$REAL_APT" "$@"
