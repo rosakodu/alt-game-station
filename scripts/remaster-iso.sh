@@ -142,6 +142,11 @@ if ls /work/out/rpms/steamos-manager-*.rpm >/dev/null 2>&1; then
 	chroot "$R" /bin/sh -c 'rpm -Uvh --replacefiles --nodeps /tmp/steamos-manager-*.rpm && rm -f /tmp/steamos-manager-*.rpm'
 fi
 
+if ls /work/out/rpms/deckybird-*.rpm >/dev/null 2>&1; then
+	cp /work/out/rpms/deckybird-*.rpm "$R/tmp/"
+	chroot "$R" /bin/sh -c 'rpm -Uvh --replacefiles --nodeps /tmp/deckybird-*.rpm && rm -f /tmp/deckybird-*.rpm'
+fi
+
 log "4.55/7 владелец домашнего каталога live-пользователя"
 # overlay копируется с cp -a от root контейнера и меняет владельца /home/deck;
 # без этого пользователь не может писать .cache — KDE остаётся без меню

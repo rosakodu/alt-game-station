@@ -6,6 +6,7 @@ License: GPL-3.0-or-later
 Group: System/Configuration/Other
 BuildArch: noarch
 AutoReqProv: no
+Requires: deckybird
 
 %description
 System configuration, udev/sysctl tunings, SDDM/gamescope session scripts,

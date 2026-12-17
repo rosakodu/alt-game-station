@@ -197,7 +197,7 @@ podman run --rm --privileged \
 - в `base/portprotonqt/` подготовлены офлайн-данные `PortProtonQt` (`PROTON_LG_10-30`, префиксы `DEFAULT` и `DOTNET`, рантаймы), которые `remaster-iso.sh` копирует в образ, а `alt-postinstall` адаптирует под имя пользователя;
 - в `remaster-iso.sh` сжатие SquashFS переведено на `zstd` (`-comp zstd -Xcompression-level 15 -b 1048576`) для стабильной и быстрой упаковки больших образов;
 - добавлена обёртка `overlay/usr/local/sbin/apt-get`, автоматически включающая `systemd-inhibit --what=idle:sleep:shutdown` на время `apt-get dist-upgrade` и `upgrade`;
-- обновлён `DeckyBird` (`overlay/opt/deckybird/DeckyBird.AppImage`) до версии `2026.51.0.2`.
+- обновлён `DeckyBird` (`overlay/opt/deckybird/DeckyBird.AppImage`) до версии `2026.51.0.2`, а также упакован в отдельный RPM-пакет `deckybird` ([packaging/deckybird.spec](packaging/deckybird.spec), [scripts/build-deckybird-rpm.sh](scripts/build-deckybird-rpm.sh)) с зависимостью в `alt-handheld-config` для обновлений через `out/repo/`.
 
 ---
 
