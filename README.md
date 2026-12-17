@@ -20,7 +20,7 @@
 ## Системные оптимизации и исправления
 
 - **Производительность (CachyOS / Bazzite):** `70-alt-handheld.conf` (`vm.max_map_count = 2147483642`, TCP `BBR`, `swappiness=100`, `kernel.split_lock_mitigate=0`), `99-cpu-dma-latency.rules`, `40-hpet-permissions.rules`, `60-nofile.conf` (`1048576`), `ananicy-cpp`, `earlyoom`, `zram` + `zswap`.
-- **Стабильность в играх и сне:** безопасный профиль PCIe ASPM (`default` в `alt-power-profile`), исправление лагов после сна (`alt-fix-sleep-lag`), усиление Wi-Fi (`90-wifi-hardening`), перезапуск SDDM при сбросе GPU (`80-gpu-reset.rules`), запрет сна на время `apt-get dist-upgrade` (`systemd-inhibit`).
+- **Стабильность в играх и сне (CachyOS / SDH):** безопасный профиль PCIe ASPM (`default` в `alt-power-profile`), исправление лагов после сна (`alt-fix-sleep-lag`), усиление Wi-Fi и отключение `power_save` (`90-wifi-hardening`), перезапуск SDDM при сбросе GPU (`80-gpu-reset.rules`), запрет сна на время `apt-get dist-upgrade` (`systemd-inhibit`).
 - **Чистая загрузка:** родной логотип BIOS (`UseFirmwareBackground=true`), ориентация экрана `right_side_up`, тихое выключение и переключение сессий (`alt-quiet-shutdown.service`, `no-retain-splash.conf`).
 - **Интеграция рабочего стола:** добавление `.exe` и программ в Steam без перезапуска через CEF API (`alt-add-to-steam` + fallback в `shortcuts.vdf`), иконки `.exe` (`icoextract-thumbnailer`) и видео (`ffmpegthumbs`), браузер `DeckyBird` с обновлениями через APT-репозиторий, русифицированный `fastfetch`.
 
@@ -46,6 +46,7 @@
   - **Valve / SteamOS** — `steamos-manager`, `gamescope`, `gamescope-session`, прошивки и утилиты Steam Deck.
   - **CachyOS** — ядро с патчами `handheld`, системные тюнинги и оптимизации планировщика.
   - **Bazzite (Universal Blue)** — архитектура `gamescope-session-plus` и интеграция игровых режимов.
+  - **Steam Deck Helper / SDH** ([allians00758](https://github.com/allians00758/steam_deck_helper_library), `steamdeckbase.org`) — фиксы стабильности Wi-Fi и выхода из сна.
   - **PortProton / PortProtonQt** — среда запуска Windows-игр и приложений.
   - **DeckyBird** ([Kowalski-coder](https://github.com/Kowalski-coder/DeckyBird)) — браузер для игрового режима.
   - **InputPlumber** — драйвер и унификация контроллеров портативных консолей.
