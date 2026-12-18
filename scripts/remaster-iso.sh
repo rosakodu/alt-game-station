@@ -147,6 +147,15 @@ if ls /work/out/rpms/deckybird-*.rpm >/dev/null 2>&1; then
 	chroot "$R" /bin/sh -c 'rpm -Uvh --replacefiles --nodeps /tmp/deckybird-*.rpm && rm -f /tmp/deckybird-*.rpm'
 fi
 
+if ls /work/out/rpms/portprotonqt-git-*.rpm >/dev/null 2>&1; then
+	log "4.52/7 установка portprotonqt-git (сборка из upstream git)"
+	for pkg in portprotonqt portprotonqt-os; do
+		chroot "$R" rpm -q "$pkg" >/dev/null 2>&1 && chroot "$R" rpm -e --nodeps "$pkg" || true
+	done
+	cp /work/out/rpms/portprotonqt-git-*.rpm "$R/tmp/"
+	chroot "$R" /bin/sh -c 'apt-get -y install /tmp/portprotonqt-git-*.rpm && rm -f /tmp/portprotonqt-git-*.rpm'
+fi
+
 log "4.55/7 владелец домашнего каталога live-пользователя"
 # overlay копируется с cp -a от root контейнера и меняет владельца /home/deck;
 # без этого пользователь не может писать .cache — KDE остаётся без меню

@@ -46,8 +46,8 @@ i586-libSDL2
 i586-pipewire-libs
 i586-mangohud
 
-# PortProton Qt — предустановлен в систему (не удаляем из образа)
-portprotonqt
+# PortProtonQt: git-сборка portprotonqt-git ставится из out/rpms в
+# remaster-iso.sh (старый пакет portprotonqt из Sisyphus не ставим).
 
 # TorrentBird/DeckyBird: демон Transmission из Sisyphus и unit в overlay
 # (пользовательский юнит запускает /usr/bin/transmission-daemon).

@@ -1,6 +1,6 @@
 Name: alt-handheld-config
 Version: %{!?pkg_version:1.0.0}%{?pkg_version}
-Release: %{!?pkg_release:alt2}%{?pkg_release}
+Release: %{!?pkg_release:alt3}%{?pkg_release}
 Summary: System configs, scripts, sessions and agent skills for ALT Game Station
 License: GPL-3.0-or-later
 Group: System/Configuration/Other
