@@ -79,7 +79,7 @@
 ### 5.1. Устанавливаемые компоненты ([INSTALL-PACKAGES.txt](overlay/INSTALL-PACKAGES.txt))
 
 - **Игровой стек:** `gamescope`, `gamescope-session-plus`, `gamescope-session-steam`, `i586-steam`, `steam-devices`, `gamemode`, `mangohud`, `inputplumber`.
-- **Система и оптимизация:** `ananicy-cpp`, `earlyoom`, `snapper`, `btrfs-assistant`, `zram-generator`, `fwupd`, `plasma-keyboard`, `flatpak`, `plasma-discover-flatpak`, `grub-efi`, `grub-pc`, `efibootmgr`.
+- **Система и оптимизация:** `ananicy-cpp`, `earlyoom`, `snapper`, `btrfs-assistant`, `zram-generator`, `fwupd`, `plasma-keyboard`, `flatpak`, `plasma-discover-flatpak`, `grub-efi`, `grub-pc`, `efibootmgr`, `transmission-daemon`.
 - **Рабочий стол KDE (близко к SteamOS):** `dolphin`, `konsole`, `kate`, `kwrite`, `okular`, `ark`, `gwenview`, `filelight`, `spectacle`, `plasma-systemmonitor`, `kinfocenter`, `kdeconnect`, `partitionmanager`, `plasma-discover`.
 - **Терминальные утилиты:** `htop`, `btop`, `fastfetch`, `nano`, `vim-console`.
 - **Исключения проекта:** `calamares` (только LiveCD), браузер `DeckyBird` (`/opt/deckybird`), `portprotonqt` (ассоциации `.exe`/`.dll` в `mimeapps.list`).
@@ -103,6 +103,7 @@
 - **Терминал и sudo:** `fastfetch` запускается один раз в интерактивном tty (`/etc/bashrc.d/00-fastfetch.sh`); `sudo` показывает `*` (`99-pwfeedback`).
 - **Первый запуск после установки:** первый вход открывает Plasma (`alt-postinstall`), второй вход включает `gamescope-session-steam` (`alt-first-boot.service`).
 - **Очистка после установки:** `alt-postinstall` удаляет `calamares` и `installer-common-desktop`.
+- **TorrentBird/DeckyBird:** `transmission-daemon` из Sisyphus; пользовательский unit `transmission-daemon.service` (`ExecStart=/usr/bin/transmission-daemon --foreground --config-dir %h/.config/transmission-daemon`) лежит в `/home/deck/.config/systemd/user` и `/etc/skel`, включён через `default.target.wants`; `alt-postinstall` копирует его целевому пользователю. `chrony`: `/var/lib/chrony` принадлежит `_chrony:_chrony` (исправляется в `remaster-iso.sh` и `alt-postinstall`).
 
 ## 7. Сборка и проверка
 

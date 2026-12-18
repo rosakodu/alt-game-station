@@ -22,6 +22,11 @@ LOG=/var/log/alt-postinstall.log
 	printf '[zram0]\nzram-size = min(ram / 2, 8192)\ncompression-algorithm = zstd\n' \
 		> /etc/systemd/zram-generator.conf
 
+	# chrony: демон работает от _chrony и должен писать drift в /var/lib/chrony
+	if [ -d /var/lib/chrony ] && id _chrony >/dev/null 2>&1; then
+		chown -R _chrony:_chrony /var/lib/chrony 2>/dev/null || true
+	fi
+
 	# livecd-пользователь в установленной системе не нужен
 	systemctl disable livecd-user 2>/dev/null || true
 
@@ -180,5 +185,11 @@ GRUBEOF
 		cp -f /etc/skel/.local/share/konsole/* "/home/$TARGET_USER/.local/share/konsole/" 2>/dev/null || true
 		chown "$TARGET_USER:$TARGET_USER" "/home/$TARGET_USER/.config/konsolerc" 2>/dev/null || true
 		chown -R "$TARGET_USER:$TARGET_USER" "/home/$TARGET_USER/.local/share/konsole" 2>/dev/null || true
+	fi
+	if [ -f /etc/skel/.config/systemd/user/transmission-daemon.service ] && [ -d "/home/$TARGET_USER" ]; then
+		mkdir -p "/home/$TARGET_USER/.config/systemd/user/default.target.wants"
+		cp -f /etc/skel/.config/systemd/user/transmission-daemon.service "/home/$TARGET_USER/.config/systemd/user/transmission-daemon.service"
+		ln -sf ../transmission-daemon.service "/home/$TARGET_USER/.config/systemd/user/default.target.wants/transmission-daemon.service"
+		chown -R "$TARGET_USER:$TARGET_USER" "/home/$TARGET_USER/.config/systemd/user" 2>/dev/null || true
 	fi
 } >>"$LOG" 2>&1

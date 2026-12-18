@@ -1,0 +1,16 @@
+[Unit]
+Description=Transmission BitTorrent Daemon (TorrentWolf)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+ExecStartPre=/usr/bin/mkdir -p %h/.config/transmission-daemon
+ExecStart=/usr/bin/transmission-daemon --foreground --config-dir %h/.config/transmission-daemon
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

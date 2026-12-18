@@ -49,6 +49,10 @@ i586-mangohud
 # PortProton Qt — предустановлен в систему (не удаляем из образа)
 portprotonqt
 
+# TorrentBird/DeckyBird: демон Transmission из Sisyphus и unit в overlay
+# (пользовательский юнит запускает /usr/bin/transmission-daemon).
+transmission-daemon
+
 # Как в SteamOS: приоритеты игр, обновление прошивок, защита от OOM
 gamemode
 fwupd

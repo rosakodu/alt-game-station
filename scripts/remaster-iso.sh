@@ -158,6 +158,11 @@ for f in "$R/home/deck/Desktop/install.desktop" "$R/etc/skel/Desktop/install.des
 	[ -f "$f" ] && chmod 0755 "$f"
 done
 
+# chrony: демон работает от _chrony и должен писать drift в /var/lib/chrony
+if [ -d "$R/var/lib/chrony" ] && chroot "$R" id _chrony >/dev/null 2>&1; then
+	chroot "$R" chown -R _chrony:_chrony /var/lib/chrony 2>/dev/null || true
+fi
+
 log "4.6/7 правка gamescope-session-plus и ярлыка PortProtonQt"
 GS="$R/usr/share/gamescope-session-plus/gamescope-session-plus"
 if [ -f "$GS" ] && ! grep -q "alt-session-select desktop" "$GS"; then
