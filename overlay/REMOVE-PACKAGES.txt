@@ -3,8 +3,8 @@
 # Порядок важен: сначала метапакеты, потом их бывшие «дети».
 # Проверено: rpm -e --test проходит, rpm -Va --nofiles даёт 0 битых зависимостей.
 
-# portprotonqt из Sisyphus заменён на portprotonqt-git (сборка из upstream);
-# старый пакет удаляется в remaster-iso.sh перед установкой portprotonqt-git.
+# portprotonqt оставляем: по просьбе пользователя PortProton Qt должен быть
+# в установленной системе (см. INSTALL-PACKAGES.txt, раздел PortProton).
 
 # gptokeyb заменён на inputplumber (как в SteamOS)
 gptokeyb-handheld-control

@@ -82,7 +82,7 @@
 - **Система и оптимизация:** `ananicy-cpp`, `earlyoom`, `snapper`, `btrfs-assistant`, `zram-generator`, `fwupd`, `plasma-keyboard`, `flatpak`, `plasma-discover-flatpak`, `grub-efi`, `grub-pc`, `efibootmgr`, `transmission-daemon`.
 - **Рабочий стол KDE (близко к SteamOS):** `dolphin`, `konsole`, `kate`, `kwrite`, `okular`, `ark`, `gwenview`, `filelight`, `spectacle`, `plasma-systemmonitor`, `kinfocenter`, `kdeconnect`, `partitionmanager`, `plasma-discover`.
 - **Терминальные утилиты:** `htop`, `btop`, `fastfetch`, `nano`, `vim-console`.
-- **Исключения проекта:** `calamares` (только LiveCD), браузер `DeckyBird` (`/opt/deckybird`), `portprotonqt-git` (сборка из upstream Git, ставится из `out/rpms`; ассоциации `.exe`/`.dll` в `mimeapps.list`).
+- **Исключения проекта:** `calamares` (только LiveCD), браузер `DeckyBird` (`/opt/deckybird`), `portprotonqt` (ассоциации `.exe`/`.dll` в `mimeapps.list`).
 
 ### 5.2. Удаляемые пакеты ([REMOVE-PACKAGES.txt](overlay/REMOVE-PACKAGES.txt))
 
@@ -104,7 +104,7 @@
 - **Первый запуск после установки:** первый вход открывает Plasma (`alt-postinstall`), второй вход включает `gamescope-session-steam` (`alt-first-boot.service`).
 - **Очистка после установки:** `alt-postinstall` удаляет `calamares` и `installer-common-desktop`.
 - **TorrentBird/DeckyBird:** `transmission-daemon` из Sisyphus; пользовательский unit `transmission-daemon.service` (`ExecStart=/usr/bin/transmission-daemon --foreground --config-dir %h/.config/transmission-daemon`) лежит в `/home/deck/.config/systemd/user` и `/etc/skel`, включён через `default.target.wants`; `alt-postinstall` копирует его целевому пользователю. `chrony`: `/var/lib/chrony` принадлежит `_chrony:_chrony` (исправляется в `remaster-iso.sh` и `alt-postinstall`).
-- **PortProtonQt:** исправленная вёрстка берётся из upstream Git; `scripts/build-portprotonqt-rpm.sh` собирает RPM `portprotonqt-git` (версия `число_коммитов.хеш`), `remaster-iso.sh` удаляет старый `portprotonqt` и ставит новый пакет из `out/rpms`.
+- **PortProtonQt:** используется официальный пакет `portprotonqt` из Sisyphus; пересборка из upstream Git отложена до обновления пакета в Sisyphus.
 
 ## 7. Сборка и проверка
 
@@ -214,8 +214,6 @@ podman run --rm --privileged \
 - [scripts/watch-build.sh](scripts/watch-build.sh) — монитор прогресса сборки для терминала `foot`.
 - [scripts/remaster-iso.sh](scripts/remaster-iso.sh) — сборка live/устанавливаемого ISO.
 - [scripts/verify-iso.sh](scripts/verify-iso.sh) — проверка структуры и состава ISO.
-- [packaging/portprotonqt-git.spec](packaging/portprotonqt-git.spec) — RPM-спек `portprotonqt-git` из upstream Git.
-- [scripts/build-portprotonqt-rpm.sh](scripts/build-portprotonqt-rpm.sh) — сборка RPM `portprotonqt-git` в `out/rpms/`.
 - [tools/fastshot/README.md](tools/fastshot/README.md) — FastShot: скриншоты Steam Deck по SSH (Steam и PortProton).
 - [overlay/INSTALL-PACKAGES.txt](overlay/INSTALL-PACKAGES.txt) — список устанавливаемых пакетов.
 - [overlay/REMOVE-PACKAGES.txt](overlay/REMOVE-PACKAGES.txt) — список удаляемых пакетов.
