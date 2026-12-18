@@ -29,6 +29,7 @@
 - `overlay/` — системные конфиги, правила `udev`, прошивки, скрипты сессий и списки пакетов.
 - `packaging/` — RPM-спеки дополнительных компонентов (`steamos-manager`, `deckybird`, `kernel-image-cachyos-deckify`).
 - `scripts/` — скрипты сборки пакетов, APT-репозитория, ядра, ISO-образа и проверки.
+- `tools/fastshot/` — FastShot: скриншоты Steam Deck по SSH из Omarchy (Steam QAM/MainMenu и игровой режим PortProton через gamescope).
 - `mkimage/` — профиль генерации базового образа.
 
 ## Документация
@@ -37,6 +38,7 @@
 - [AUTOHANDHELD.md](AUTOHANDHELD.md) — подробная архитектура системы и сборка ISO.
 - [BUILD-kernel-deckify.md](BUILD-kernel-deckify.md) — инструкция по сборке ядра.
 - [CONTRIBUTING.md](CONTRIBUTING.md) — руководство для контрибьюторов.
+- [tools/fastshot/README.md](tools/fastshot/README.md) — FastShot: скриншоты Steam Deck по SSH для разработчиков.
 
 ## Авторы и благодарности
 

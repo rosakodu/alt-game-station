@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "local.fastshot",
+  "name": "FastShot",
+  "version": "1.0.0",
+  "description": "Capture the Steam Deck screen from the Omarchy tray",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "FastShot",
+    "category": "Utilities",
+    "allowMultiple": false,
+    "defaultSection": "tray",
+    "defaults": {
+      "host": "steamdeck.local"
+    },
+    "schema": [
+      {
+        "key": "host",
+        "type": "string",
+        "label": "Steam Deck hostname or IP",
+        "defaultValue": "steamdeck.local"
+      }
+    ]
+  }
+}

@@ -216,5 +216,6 @@ podman run --rm --privileged \
 - [scripts/verify-iso.sh](scripts/verify-iso.sh) — проверка структуры и состава ISO.
 - [packaging/portprotonqt-git.spec](packaging/portprotonqt-git.spec) — RPM-спек `portprotonqt-git` из upstream Git.
 - [scripts/build-portprotonqt-rpm.sh](scripts/build-portprotonqt-rpm.sh) — сборка RPM `portprotonqt-git` в `out/rpms/`.
+- [tools/fastshot/README.md](tools/fastshot/README.md) — FastShot: скриншоты Steam Deck по SSH (Steam и PortProton).
 - [overlay/INSTALL-PACKAGES.txt](overlay/INSTALL-PACKAGES.txt) — список устанавливаемых пакетов.
 - [overlay/REMOVE-PACKAGES.txt](overlay/REMOVE-PACKAGES.txt) — список удаляемых пакетов.

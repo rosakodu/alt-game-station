@@ -1,0 +1,6 @@
+{
+  "capture": "Capture Steam Deck screenshot",
+  "capturing": "Capturing Steam Deck screenshot…",
+  "captureFailed": "FastShot could not save a screenshot",
+  "checkConnection": "Check the Steam Deck connection and the screenshot folder."
+}
